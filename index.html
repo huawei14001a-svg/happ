@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>GitHub Page с кнопкой</title>
+  <style>
+    #myButton {
+      padding: 10px 20px;
+      background-color: #28a745;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #myButton:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <h2>Кнопка с переданными данными</h2>
+  <button id="myButton">Загрузка...</button>
+
+  <script>
+    // Получаем GET-параметр "value"
+    const params = new URLSearchParams(window.location.search);
+    const testValue = params.get("value") || "Нет данных";
+
+    // Меняем текст кнопки с использованием переданного значения
+    const btn = document.getElementById("myButton");
+    btn.textContent = Перейти с: ${testValue};
+
+    // Действие при клике
+    btn.addEventListener("click", () => {
+      const nextUrl = https://example.com/?value=${encodeURIComponent(testValue)};
+      window.location.href = nextUrl;
+    });
+  </script>
+</body>
+</html>
